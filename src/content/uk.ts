@@ -99,13 +99,12 @@ export const ukContent: SiteContent = {
     subtitleNormal: "Контекстна реклама, Google Shopping та веб-аналітика під ключ.",
     subtitleBold: "",
     headlineLines: [
-      "НАЛАШТУВАННЯ ТА",
-      "ВЕДЕННЯ ГУГЛ РЕКЛАМИ",
-      "ДЛЯ РОСТУ ПРОДАЖІВ",
-      "І ЗАЯВОК",
+      "НАЛАШТУВАННЯ ТА ВЕДЕННЯ",
+      "ГУГЛ РЕКЛАМИ ДЛЯ РОСТУ",
+      "ПРОДАЖІВ І ЗАЯВОК",
     ],
     headlineClassName:
-      "my-5 w-full text-center font-stratos text-[28px] font-medium uppercase leading-[1.05] text-white sm:my-6 sm:text-[32px] sm:leading-[1.012] md:my-8 md:text-[56px]",
+      "my-5 w-full text-center font-stratos text-[clamp(20px,6.2vw,26px)] font-medium uppercase leading-[1.05] tracking-[-0.012em] text-white sm:my-6 sm:text-[32px] sm:tracking-normal sm:leading-[1.012] md:my-8 md:text-[clamp(48px,6.5vw,56px)]",
     cta: "Безкоштовна консультація",
     supportLine1: "Запущу Пошук та Google Shopping з нуля, або проведу аудит",
     supportLine2: "поточних кампаній, щоб прибрати злив бюджету.",

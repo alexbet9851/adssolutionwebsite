@@ -199,7 +199,7 @@ export default function HeroSection({ content }: { content: SiteContent }) {
 
       <div className="relative mx-auto flex h-full max-w-[1280px] flex-col px-5 md:px-10 lg:px-12">
         {/* Header */}
-        <header className="relative z-20 shrink-0 pt-5 md:pt-6">
+        <header className="relative z-20 shrink-0 pt-3 md:pt-6">
           <div className="grid grid-cols-[1fr_auto] items-center gap-3 lg:grid-cols-[1fr_auto_1fr]">
             <Link
               href={content.homePath}
@@ -268,10 +268,10 @@ export default function HeroSection({ content }: { content: SiteContent }) {
         </header>
 
         {/* Hero content */}
-        <div className="relative z-10 flex min-h-0 flex-1 flex-col items-center justify-center px-3 pb-6 pt-0 text-center sm:px-2 sm:pb-5 sm:pt-1">
-          <div className="flex w-full max-w-[920px] flex-col items-center">
+        <div className="relative z-10 flex min-h-0 flex-1 flex-col items-center justify-evenly px-3 pb-4 pt-1 text-center sm:px-2 md:justify-center md:pb-5 md:pt-1">
+          <div className="flex h-full min-h-0 w-full max-w-[920px] flex-col items-center justify-evenly md:h-auto md:justify-center">
             <MountReveal variant="blur" delay={0.2}>
-              <p className="max-w-[340px] px-1 pb-3 font-rubik text-lg font-semibold leading-[1.15] text-white sm:max-w-[560px] sm:pb-2 sm:pt-1 sm:text-xl sm:leading-[1.012]">
+              <p className="max-w-[340px] px-1 font-rubik text-lg font-semibold leading-[1.15] text-white sm:max-w-[560px] sm:text-xl sm:leading-[1.012] md:pb-2 md:pt-1">
                 {content.hero.subtitleNormal}
                 <span className="font-semibold">{content.hero.subtitleBold}</span>
               </p>
@@ -282,10 +282,10 @@ export default function HeroSection({ content }: { content: SiteContent }) {
               onMount
               startDelay={0.4}
               lines={[...content.hero.headlineLines]}
-              className={
+              className={`${
                 content.hero.headlineClassName ??
                 "my-5 w-full text-center font-stratos text-[32px] font-medium uppercase leading-[1.012] text-white sm:my-6 sm:text-[35px] md:my-8 md:text-[64px]"
-              }
+              } max-md:my-0`}
             />
 
             <HoverScale
@@ -300,7 +300,7 @@ export default function HeroSection({ content }: { content: SiteContent }) {
             </HoverScale>
 
             <MountReveal delay={0.6}>
-              <div className="mt-5 flex flex-col items-center gap-2 sm:mt-6 md:mt-9 md:gap-2.5">
+              <div className="mt-0 flex flex-col items-center gap-2 md:mt-9 md:gap-2.5">
                 <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-white/10 bg-white/[0.08] text-white/75 sm:h-9 sm:w-9">
                   <SearchIcon className="h-4 w-4" />
                 </div>
