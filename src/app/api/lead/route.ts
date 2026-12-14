@@ -1,12 +1,23 @@
 import { escapeHtml } from "@/lib/escapeHtml";
 
-export async function POST(request: Request) {
-  let body: {
-    name?: string;
-    phone?: string;
-    messenger?: string;
-    comment?: string;
+type LeadPayload = {
+  name?: string;
+  phone?: string;
+  messenger?: string;
+  comment?: string;
+  utm?: {
+    utm_source?: string;
+    utm_medium?: string;
+    utm_campaign?: string;
+    utm_term?: string;
+    utm_content?: string;
+    gclid?: string;
+    landing_page?: string;
   };
+};
+
+export async function POST(request: Request) {
+  let body: LeadPayload;
 
   try {
     body = await request.json();
@@ -20,12 +31,22 @@ export async function POST(request: Request) {
     return Response.json({ error: "Phone is required" }, { status: 400 });
   }
 
+  const utm = body.utm ?? {};
+
   const text =
     "🔔 <b>Новая заявка с сайта!</b>\n\n" +
     `👤 Имя: ${escapeHtml(body.name?.trim() || "—")}\n` +
     `📞 Телефон: ${escapeHtml(phone)}\n` +
     `💬 Мессенджер: ${escapeHtml(body.messenger?.trim() || "—")}\n` +
-    `🔗 Комментарий: ${escapeHtml(body.comment?.trim() || "—")}`;
+    `🔗 Комментарий: ${escapeHtml(body.comment?.trim() || "—")}\n\n` +
+    "📊 <b>UTM / Источник:</b>\n" +
+    `• Source: ${escapeHtml(utm.utm_source || "—")}\n` +
+    `• Medium: ${escapeHtml(utm.utm_medium || "—")}\n` +
+    `• Campaign: ${escapeHtml(utm.utm_campaign || "—")}\n` +
+    `• Term: ${escapeHtml(utm.utm_term || "—")}\n` +
+    `• Content: ${escapeHtml(utm.utm_content || "—")}\n` +
+    `• GCLID: ${escapeHtml(utm.gclid || "—")}\n` +
+    `• Landing: ${escapeHtml(utm.landing_page || "—")}`;
 
   const response = await fetch(
     "https://api.telegram.org/bot8919164002:AAEJCw8CAYswwRpgqHlj4KnHfGGDnoYaTyE/sendMessage",
